@@ -1,0 +1,252 @@
+// Tuiter main app — Dust-composed, single-root with three views toggled
+// by visibility. Uses DustLib components (@DustShellInputField for compose,
+// @DustShellCard for profile header, @DustShellDivider as separator, and
+// Dust send-button colours via @DustShellActionButton with colour overrides).
+//
+// Layout: header -> subtitle bar -> content panel -> bottom bar
+$D = "../../DustLib.ui";
+
+Group #TuiterRoot {
+  FlexWeight: 1;
+  LayoutMode: Top;
+
+  // ── App bar (title only — no action button) ──────────────────────────
+  $D.@DustAppBar #TuiterHeader {
+    @Title = "Tuiter";
+    @ActionText = "";
+  }
+
+  // ── Subtitle bar — visible only on feed view ─────────────────────────
+  Group #HeaderSubtitleBar {
+    Visible: false;
+    Anchor: (Height: 20);
+    Background: $D.@DustShellHeaderBackground;
+    Label #HeaderSubtitle {
+      Text: "";
+      Style: (FontSize: 10, TextColor: $D.@DustTextSecondary, Alignment: Center);
+    }
+  }
+
+  // ── Content panel ────────────────────────────────────────────────────
+  $D.@DustShellPanel #TuiterPanel {
+    FlexWeight: 1;
+    Padding: (Full: 0);          // full bleed — children supply their own padding
+
+    // ── Feed view (visible when state = FEED) ──────────────────────────
+    Group #FeedHolder {
+      FlexWeight: 1;
+      LayoutMode: Top;
+      $D.@DustScrollList #TuiterFeed {
+        Anchor: (Height: 360);
+        FlexWeight: 1;
+        ScrollbarStyle: (
+          Spacing: 1,
+          Size: 1,
+
+        );
+
+      }
+      Label #TuiterFeedEmpty {
+        Visible: false;
+        Anchor: (Height: 40);
+        Text: "No posts yet. Share your thoughts!";
+        Style: (FontSize: 13, Alignment: Center, TextColor: $D.@DustTextSecondary, VerticalAlignment: Center);
+      }
+    }
+
+    // ── Compose view (visible when state = COMPOSE) ──────────────────
+    Group #ComposeHolder {
+      Visible: false;
+      FlexWeight: 1;
+      LayoutMode: Top;
+      Padding: (Full: $D.@DustShellPadding);
+
+      // Character count
+      Label #CharCount {
+        Anchor: (Height: 18);
+        Text: "0/280";
+        Style: (FontSize: 11, TextColor: $D.@DustTextSecondary, Alignment: End, VerticalAlignment: Center);
+      }
+
+      // Text input — DustLib's input field component for consistent styling
+      $D.@DustShellInputField #ComposeInput {
+        Anchor: (Height: 120);
+        PlaceholderText: "What's happening?";
+      }
+
+      // Post button — Dust action button with send-button (green) colours
+      $D.@DustShellActionButton #ComposePostButton {
+        Text: "Post";
+        Style: (
+          Default: (Background: $D.@DustShellSendButtonBackground, LabelStyle: $D.@DustSendLabel),
+          Hovered: (Background: $D.@DustShellSendButtonHover, LabelStyle: $D.@DustSendLabelActive),
+          Pressed: (Background: $D.@DustShellSendButtonPressed, LabelStyle: $D.@DustSendLabelActive)
+        );
+      }
+    }
+
+    // ── Profile view (visible when state = PROFILE / USER_PROFILE) ──
+    Group #ProfileHolder {
+      Visible: false;
+      FlexWeight: 1;
+      LayoutMode: Top;
+
+      // Profile header card — DustShellCard provides panel-alt background + padding
+      $D.@DustShellCard #ProfileHeader {
+        Padding: (Full: $D.@DustShellPadding);
+        // Follow / Unfollow button — green send-action button, visible only for other users
+
+        Label #ProfileName {
+          Anchor: (Height: 20);
+          Text: "Display Name";
+          Style: (FontSize: 16, RenderBold: true, TextColor: $D.@DustTextPrimary, Alignment: Center);
+        }
+        Label #ProfileNumber {
+          Anchor: (Height: 16);
+          Text: "555-0000";
+          Style: (FontSize: 11, TextColor: $D.@DustTextSecondary, Alignment: Center);
+        }
+        Label #ProfileBio {
+          Anchor: (Height: 36);
+          Text: "Bio goes here";
+          Style: (FontSize: 13, TextColor: $D.@DustTextPrimary, Alignment: Center, VerticalAlignment: Center);
+        }
+        $D.@DustShellActionButton #FollowButton {
+          Anchor: (Width: 80, Height: 28);
+          Visible: true;
+          Text: "Follow";
+          Style: (
+            Default: (Background: $D.@DustShellSendButtonBackground, LabelStyle: $D.@DustSendLabel),
+            Hovered: (Background: $D.@DustShellSendButtonHover, LabelStyle: $D.@DustSendLabelActive),
+            Pressed: (Background: $D.@DustShellSendButtonPressed, LabelStyle: $D.@DustSendLabelActive)
+          );
+        }
+        // Stats row
+        Group #ProfileStats {
+          Anchor: (Height: 24);
+          LayoutMode: Left;
+          Padding: (Horizontal: 10);
+          Label #ProfilePostCount {
+            FlexWeight: 1;
+            Text: "Posts: 0";
+            Style: (FontSize: 11, TextColor: $D.@DustTextSecondary, Alignment: Center);
+          }
+          Label #ProfileFollowing {
+            FlexWeight: 1;
+            Text: "Following: 0";
+            Style: (FontSize: 11, TextColor: $D.@DustTextSecondary, Alignment: Center);
+          }
+          Label #ProfileFollowers {
+            FlexWeight: 1;
+            Text: "Followers: ?";
+            Style: (FontSize: 11, TextColor: $D.@DustTextSecondary, Alignment: Center);
+          }
+        }
+
+
+      }
+
+      // Separator between header card and posts section
+      $D.@DustShellDivider {}
+
+      // User's posts list
+      Group #ProfilePostsSection {
+        FlexWeight: 1;
+        LayoutMode: Top;
+        Label #ProfilePostsLabel {
+          Anchor: (Height: $D.@DustShellSectionHeaderHeight);
+          Text: "Posts";
+          Padding: (Horizontal: $D.@DustShellPadding);
+          Style: (FontSize: 11, RenderBold: true, RenderUppercase: true, TextColor: $D.@DustTextSecondary, VerticalAlignment: Center);
+        }
+        $D.@DustScrollList #ProfilePosts {
+          FlexWeight: 1;
+          ScrollbarStyle: (
+            Spacing: 1,
+            Size: 1,
+
+          );
+        }
+      }
+    }
+
+    // ── Edit Profile view (visible when state = EDIT_PROFILE) ──────────
+    Group #EditHolder {
+      Visible: false;
+      FlexWeight: 1;
+      LayoutMode: Top;
+      Padding: (Full: $D.@DustShellPadding);
+      // Display name field
+      Label {
+        Anchor: (Height: 20);
+        Text: "Display Name";
+        Style: (FontSize: 12, RenderBold: true, TextColor: $D.@DustTextSecondary, VerticalAlignment: Center);
+      }
+      $D.@DustShellInputField #EditNameInput {
+        Anchor: (Height: $D.@DustTextFieldHeight);
+        PlaceholderText: "Enter display name";
+      }
+      // Bio field
+      Label {
+        Anchor: (Height: 20, Top: 8);
+        Text: "Bio";
+        Style: (FontSize: 12, RenderBold: true, TextColor: $D.@DustTextSecondary, VerticalAlignment: Center);
+      }
+      $D.@DustShellInputField #EditBioInput {
+        Anchor: (Height: 80);
+        PlaceholderText: "Tell us about yourself";
+      }
+      // Error message
+      Label #EditError {
+        Anchor: (Height: 20);
+        Text: "";
+        Style: (FontSize: 11, TextColor: $D.@DustDanger);
+      }
+      // Save & Cancel buttons
+      Group {
+        LayoutMode: Left;
+        $D.@DustShellActionButton #EditCancelBtn {
+          FlexWeight: 1;
+          Text: "Cancel";
+          Style: $D.@DustShellSecondaryButtonStyle;
+        }
+        $D.@DustShellActionButton #EditSaveBtn {
+          FlexWeight: 1;
+          Text: "Save";
+        }
+      }
+    }
+  }
+
+  Group {
+    Padding: (Full: 4);
+    Background: $D.@DustShellHeaderBackground;
+    // ── Bottom action bar — visible only on feed view ─────────────────────
+    Group #TuiterBottomBar {
+      Padding: (Full: 4);
+      Visible: true;
+      Anchor: (Height: 24);
+      
+      LayoutMode: Left;
+
+      // Profile button (own profile) — left side
+      $D.@DustShellActionButton #BottomProfileBtn {
+        Padding: (Full: 3);
+        FlexWeight: 1;
+        Text: "Profile";
+        Style: (
+          Default: (Background: #1c595e, LabelStyle: (Alignment: Center, TextColor: $D.@DustTextPrimary)),
+          Hovered: (Background: #1c595e, LabelStyle: $D.@DustButtonLabelActive),
+          Pressed: (Background: #1c595e, LabelStyle: $D.@DustButtonLabelActive)
+        );
+      }
+      // Post button — right side, green send-button style
+      $D.@DustShellActionButton #BottomPostBtn {
+        Padding: (Full: 3);
+        FlexWeight: 1;
+        Text: "Post";
+      }
+    }
+  }
+
+}

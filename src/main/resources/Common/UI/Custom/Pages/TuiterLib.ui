@@ -1,0 +1,29 @@
+$D = "DustLib.ui";
+@TuiterPostEntryBottomRowBackground = #38807a;
+@TuiterLikeButton = TextButton {
+  FlexWeight: 1;
+  Anchor: (Width: 25, Height: 25);
+  Style: (
+    Default: (Background: "Phone/Tuiter/Icons/Like.png", LabelStyle: (FontSize: 13, TextColor: $D.@DustDanger, Alignment: Start, VerticalAlignment: Center)),
+    Hovered: (Background: "Phone/Tuiter/Icons/Like.png", LabelStyle: (FontSize: 14, TextColor: #ff6b6b, Alignment: Start, VerticalAlignment: Center)),
+    Pressed: (Background: "Phone/Tuiter/Icons/Like.png", LabelStyle: (FontSize: 14, TextColor: #b83a3a, Alignment: Start, VerticalAlignment: Center))
+  );
+};
+@TuiterRetuitButton = TextButton {
+  FlexWeight: 1;
+  Anchor: (Width: 25, Height: 25);
+  Style: (
+    Default: (Background: "Phone/Tuiter/Icons/Retuit.png", LabelStyle: (FontSize: 13, TextColor: $D.@DustDanger, Alignment: Start, VerticalAlignment: Center)),
+    Hovered: (Background: "Phone/Tuiter/Icons/Retuit.png", LabelStyle: (FontSize: 14, TextColor: #ff6b6b, Alignment: Start, VerticalAlignment: Center)),
+    Pressed: (Background: "Phone/Tuiter/Icons/Retuit.png", LabelStyle: (FontSize: 14, TextColor: #b83a3a, Alignment: Start, VerticalAlignment: Center))
+  );
+};
+@TuiterReplyButton = TextButton {
+  FlexWeight: 1;
+  Anchor: (Width: 25, Height: 25);
+  Style: (
+    Default: (Background: "Phone/Tuiter/Icons/Reply.png", LabelStyle: (FontSize: 13, TextColor: $D.@DustDanger, Alignment: Start, VerticalAlignment: Center)),
+    Hovered: (Background: "Phone/Tuiter/Icons/Reply.png", LabelStyle: (FontSize: 14, TextColor: #ff6b6b, Alignment: Start, VerticalAlignment: Center)),
+    Pressed: (Background: "Phone/Tuiter/Icons/Reply.png", LabelStyle: (FontSize: 14, TextColor: #b83a3a, Alignment: Start, VerticalAlignment: Center))
+  );
+};
